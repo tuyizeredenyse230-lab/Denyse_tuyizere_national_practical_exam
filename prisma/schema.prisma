@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model department {
+  department_code Int @id
+  department_name String? @db.VarChar(50)
+  glass_salary    Int?
+
+}
+
+model employee {
+  e_id       Int     @id
+  first_name String? @db.VarChar(50)
+  last_name  String? @db.VarChar(50)
+  telephone  Int?
+  gender     String? @db.VarChar(50)
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model salary {
+  glass_salary    Int @id
+  total_deduction Int?
+  net_salary      Int?
+  manth           Int?
+
+}
